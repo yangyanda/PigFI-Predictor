@@ -25,12 +25,12 @@ python predict.py
 python summarize.py
 ```
 
-A successful self-test prints **PASS: 24 synthetic predictions matched**. The reference predictions were generated with CatBoost 1.2.8. The tolerance is 0.00001 g. You can regenerate the synthetic feature table with `python revision_53/make_example.py`. The synthetic evaluation scores have no biological interpretation.
+A successful self-test prints **PASS: 24 synthetic predictions matched**. The reference predictions were generated with CatBoost 1.2.8. The tolerance is 0.00001 g. You can regenerate the synthetic feature table with `python python make_example.py`. The synthetic evaluation scores have no biological interpretation.
 
 ## Use your own feature table
 
 ```bash
-python revision_53/predict.py --input visits.csv --output predictions.csv
+python predict.py --input visits.csv --output predictions.csv
 ```
 
 Use a UTF-8 CSV or gzipped CSV with the column names in the feature dictionary. IDs used as categorical inputs are strings. Output rows retain the input order. Choose a new output path. The optional column `feed_intake_g` is used solely for evaluation. It is never passed to the model. Predictions are not clipped.
