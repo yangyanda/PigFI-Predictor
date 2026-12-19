@@ -1,0 +1,54 @@
+input_order,category,name,definition,type,available_from
+1,Temporal rhythm,hour,Hour of visit start (0–23).,Numeric,Visit start
+2,Temporal rhythm,minute,Minute of the hour at visit start (0–59).,Numeric,Visit start
+3,Temporal rhythm,weekday,"Day of the week at visit start (Monday = 0, Sunday = 6).",Numeric,Visit start
+4,Temporal rhythm,month,Calendar month (1–12).,Numeric,Visit start
+5,Temporal rhythm,sin_hour,sin(2π × hour / 24).,Numeric,Visit start
+6,Temporal rhythm,cos_hour,cos(2π × hour / 24).,Numeric,Visit start
+7,Temporal rhythm,is_daytime,"1 for visits starting from 06:00 to before 18:00, otherwise 0.",Binary,Visit start
+8,Temporal rhythm,is_night,"1 for visits starting from 18:00 to before 06:00, otherwise 0.",Binary,Visit start
+9,Temporal rhythm,time_block,"Six-hour intervals beginning at 00:00, 06:00, 12:00 and 18:00 (night, morning, afternoon and evening).",Categorical,Visit start
+10,Temporal rhythm,event_rank_in_day,Number of earlier completed visits starting on the same calendar day plus one.,Numeric,Prior visits
+11,Current behavior intensity,feeding_time,Recorded duration of the current visit (min).,Numeric,Visit completion
+12,Adjacent-event features,prev_feed_intake_g,Intake at the last completed visit (g).,Numeric,Prior visits
+13,Adjacent-event features,prev_feeding_time,Duration of the last completed visit (min).,Numeric,Prior visits
+14,Adjacent-event features,interval_since_last_event_min,Minutes from the end of the last completed visit to the start of the current visit.,Numeric,Prior visits
+15,Rolling historical features,mean_intake_last3,Mean of intake over up to 3 most recent completed visits (g).,Numeric,Prior visits
+16,Rolling historical features,std_intake_last3,Sample SD of intake over up to 3 most recent completed visits (g).,Numeric,Prior visits
+17,Rolling historical features,mean_intake_last5,Mean of intake over up to 5 most recent completed visits (g).,Numeric,Prior visits
+18,Rolling historical features,std_intake_last5,Sample SD of intake over up to 5 most recent completed visits (g).,Numeric,Prior visits
+19,Rolling historical features,mean_intake_last10,Mean of intake over up to 10 most recent completed visits (g).,Numeric,Prior visits
+20,Rolling historical features,std_intake_last10,Sample SD of intake over up to 10 most recent completed visits (g).,Numeric,Prior visits
+21,Rolling historical features,mean_feeding_time_last3,Mean duration over up to 3 most recent completed visits (min).,Numeric,Prior visits
+22,Rolling historical features,mean_feeding_time_last5,Mean duration over up to 5 most recent completed visits (min).,Numeric,Prior visits
+23,Rolling historical features,mean_feeding_time_last10,Mean duration over up to 10 most recent completed visits (min).,Numeric,Prior visits
+24,Daily cumulative features,cum_feed_today_before_event,Total intake across earlier completed visits starting on the same day (g).,Numeric,Prior visits
+25,Daily cumulative features,cum_feeding_time_today_before_event,Total duration of earlier completed visits starting on the same day (min).,Numeric,Prior visits
+26,Daily cumulative features,cum_event_count_today_before_event,Count of earlier completed visits starting on the same day.,Numeric,Prior visits
+27,Individual feeding profile,pig_mean_intake,Mean intake across all prior completed visits (g).,Numeric,Prior visits
+28,Individual feeding profile,pig_sd_intake,Sample SD of intake across all prior completed visits (g).,Numeric,Prior visits
+29,Individual feeding profile,pig_mean_feeding_time,Mean duration across all prior completed visits (min).,Numeric,Prior visits
+30,Individual feeding profile,pig_sd_feeding_time,Sample SD of duration across all prior completed visits (min).,Numeric,Prior visits
+31,Individual feeding profile,pig_cv_intake,Historical intake SD divided by historical mean intake.,Numeric,Prior visits
+32,Individual feeding profile,pig_cv_feeding_time,Historical duration SD divided by historical mean duration.,Numeric,Prior visits
+33,Body weight-related features,weight,Body weight recorded for the current visit (kg).,Numeric,Visit completion
+34,Body weight-related features,weight_is_zero,Indicator of a zero body weight reading. Constant at 0 in the final cohort.,Binary,Visit completion
+35,Body weight-related features,metabolic_weight,"Metabolic body weight, BW⁰·⁷⁵ (kg⁰·⁷⁵).",Numeric,Visit completion
+36,Adjacent-event features,prev_intake_per_kg,Intake at the preceding completed visit divided by current BW (g/kg).,Numeric,History and BW
+37,Adjacent-event features,prev_intake_per_metabolic,Intake at the preceding completed visit divided by current BW⁰·⁷⁵ (g/kg⁰·⁷⁵).,Numeric,History and BW
+38,Individual feeding profile,pig_mean_intake_per_kg_hist,Mean of the available prev_intake_per_kg values at earlier completed visits (g/kg).,Numeric,Prior visits
+39,Individual feeding profile,pig_mean_intake_per_metabolic_hist,Mean of the available prev_intake_per_metabolic values at earlier completed visits (g/kg⁰·⁷⁵).,Numeric,Prior visits
+40,Device management features,equipment,Feeder identifier.,Categorical,Management record
+41,Device management features,pen,Pen identifier.,Categorical,Management record
+42,Device management features,farm,Farm identifier.,Categorical,Management record
+43,Device management features,province,Geographic location code recorded by the feeder system.,Categorical,Management record
+44,Device management features,unit,Production unit identifier.,Categorical,Management record
+45,Device management features,dispensing_count,Number of dispensing actions during the visit.,Numeric,Visit completion
+46,Device management features,portion_weight,Recorded portion weight per dispensing action (g).,Numeric,Visit completion
+47,Device management features,dispense_load,Dispensing count multiplied by portion weight (g).,Numeric,Visit completion
+48,Environmental conditions,temperature,Ambient temperature matched to the visit (°C).,Numeric,Matched weather
+49,Environmental conditions,humidity,Relative humidity matched to the visit (%).,Numeric,Matched weather
+50,Environmental conditions,thi,Temperature–humidity index = 0.8T + (RH/100)(T − 14.4) + 46.4.,Numeric,Matched weather
+51,Environmental conditions,temperature_sq,Squared temperature (°C²).,Numeric,Matched weather
+52,Environmental conditions,humidity_sq,Squared relative humidity (%²).,Numeric,Matched weather
+53,Environmental conditions,temp_x_humidity,Temperature multiplied by relative humidity (°C × %).,Numeric,Matched weather
