@@ -1,40 +1,30 @@
 # Single-visit feed intake prediction in pigs
 
-This repository provides the trained CatBoost model, official train/test feature tables, and prediction scripts for single-visit feed intake prediction in pigs.
+**Current model — [53-predictor revision](revision_53/README.md)**
 
-## Model performance
+Deciphering Swine Feeding Behavior: An Interpretable Machine Learning Framework for Single-Visit Feed Intake Prediction
 
-The final CatBoost model was evaluated on an independent pig-level test set.
+Use the files in [revision_53](revision_53/) together. Files from the earlier analysis outside this directory are legacy materials. Do not combine their model, features or predictions with this revision.
 
-| Metric | Test value |
-|---|---:|
-| R² | 0.9038 |
-| RMSE | 53.05 g |
-| MAE | 33.75 g |
-| Test events | 49,869 |
-| Test pigs | 63 |
+## Quick start
 
-The train/test split was performed at the pig level to avoid information leakage.
+From the repository root, in a fresh Python 3.12 environment:
 
-## Repository structure
+```bash
+python -m pip install -r revision_53/requirements.txt
+python revision_53/predict.py
+python revision_53/summarize.py
+```
 
-```text
-.
-├── model/
-│   ├── final_catboost_model.cbm
-│   ├── feature_list.json
-│   ├── categorical_features.json
-│   ├── final_model_metadata.json
-│   └── final_model_metrics.json
-├── data/
-│   ├── train_features.csv
-│   ├── test_features.csv
-│   ├── test_predictions.csv
-│   ├── train_pigs.txt
-│   └── test_pigs.txt
-├── scripts/
-│   ├── predict_from_features.py
-│   └── evaluate_predictions.py
-├── requirements.txt
-├── README_core.md
-└── MANIFEST.csv
+The first script tests the saved model on 24 synthetic examples. The second recalculates the mean and sample standard deviation from the reported split-level metrics.
+
+## Published model files and evaluation scope
+
+The saved CatBoost model is from the representative partition (split 1, seed 42). It estimates intake in grams at the end of a feeder visit. It uses previously measured intake and body weight. It is distinct from the reduced-input, cold-start and cross-farm models.
+
+| Evaluation | R² | RMSE (g) | MAE (g) |
+|---|---:|---:|---:|
+| Representative test partition, 49,869 visits | 0.901 | 53.90 | 34.31 |
+| Mean ± SD across 10 pig-level partitions | 0.892 ± 0.007 | 55.40 ± 2.10 | 36.05 ± 1.59 |
+
+The figures above are based on commercial farm records. The synthetic inputs demonstrate prediction and metric calculation only. Repeating the full training and validation analyses requires access to the restricted source data. Contact the corresponding author for access, subject to permission from the data provider.
