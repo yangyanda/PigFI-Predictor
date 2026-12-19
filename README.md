@@ -20,9 +20,9 @@ The model was fitted with CatBoost 1.2.8 using 198,339 visits from 256 pigs. Inf
 ## Run from the root of the repository
 
 ```bash
-python -m pip install -r revision_53/requirements.txt
-python revision_53/predict.py
-python revision_53/summarize.py
+python -m pip install -r requirements.txt
+python predict.py
+python summarize.py
 ```
 
 A successful self-test prints **PASS: 24 synthetic predictions matched**. The reference predictions were generated with CatBoost 1.2.8. The tolerance is 0.00001 g. You can regenerate the synthetic feature table with `python revision_53/make_example.py`. The synthetic evaluation scores have no biological interpretation.
