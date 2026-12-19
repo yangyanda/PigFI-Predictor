@@ -1,14 +1,23 @@
-# Single-visit feed intake prediction in pigs
+# CatBoost inference with 53 predictors
 
-**Current model — [53-predictor revision](revision_53/README.md)**
+## Model and data
 
-Deciphering Swine Feeding Behavior: An Interpretable Machine Learning Framework for Single-Visit Feed Intake Prediction
+The model was fitted with CatBoost 1.2.8 using 198,339 visits from 256 pigs. Inference was checked with CatBoost 1.2.8 and 1.2.10. The example environment uses Python 3.12 and CatBoost 1.2.10. The representative test set contained 49,869 visits from 63 other pigs.
 
-Use the files in [revision_53](revision_53/) together. Files from the earlier analysis outside this directory are legacy materials. Do not combine their model, features or predictions with this revision.
+| File | Purpose |
+|---|---|
+| split01_seed42.cbm | Trained 2,000-tree model for the representative partition |
+| model_info.json | Model checksum, feature order and six categorical names |
+| feature_dictionary.csv | Definitions, units and time of availability for all 53 inputs |
+| make_example.py | Construct 53 predictors for fictional visits with complete histories |
+| synthetic_features.csv | 24 synthetic feature rows plus a fictional reference outcome |
+| expected_predictions.csv | Reference predictions in grams for the synthetic rows |
+| predict.py | Check model and feature order, predict and optionally evaluate |
+| partition_metrics.csv | Aggregate visit-level and pig-day metrics for 10 partitions |
+| summarize.py | Compute the reported means and sample standard deviations |
+| requirements.txt | Direct Python dependencies for the inference example |
 
-## Quick start
-
-From the repository root, in a fresh Python 3.12 environment:
+## Run from the root of the repository
 
 ```bash
 python -m pip install -r revision_53/requirements.txt
@@ -16,15 +25,18 @@ python revision_53/predict.py
 python revision_53/summarize.py
 ```
 
-The first script tests the saved model on 24 synthetic examples. The second recalculates the mean and sample standard deviation from the reported split-level metrics.
+A successful self-test prints **PASS: 24 synthetic predictions matched**. The reference predictions were generated with CatBoost 1.2.8. The tolerance is 0.00001 g. You can regenerate the synthetic feature table with `python revision_53/make_example.py`. The synthetic evaluation scores have no biological interpretation.
 
-## Published model files and evaluation scope
+## Use your own feature table
 
-The saved CatBoost model is from the representative partition (split 1, seed 42). It estimates intake in grams at the end of a feeder visit. It uses previously measured intake and body weight. It is distinct from the reduced-input, cold-start and cross-farm models.
+```bash
+python revision_53/predict.py --input visits.csv --output predictions.csv
+```
 
-| Evaluation | R² | RMSE (g) | MAE (g) |
-|---|---:|---:|---:|
-| Representative test partition, 49,869 visits | 0.901 | 53.90 | 34.31 |
-| Mean ± SD across 10 pig-level partitions | 0.892 ± 0.007 | 55.40 ± 2.10 | 36.05 ± 1.59 |
+Use a UTF-8 CSV or gzipped CSV with the column names in the feature dictionary. IDs used as categorical inputs are strings. Output rows retain the input order. Choose a new output path. The optional column `feed_intake_g` is used solely for evaluation. It is never passed to the model. Predictions are not clipped.
 
-The figures above are based on commercial farm records. The synthetic inputs demonstrate prediction and metric calculation only. Repeating the full training and validation analyses requires access to the restricted source data. Contact the corresponding author for access, subject to permission from the data provider.
+Prepare individual histories from the same pig's visits that ended before the current visit began. Use the current body weight to normalize the previous intake as specified in the dictionary. Current feeding duration and dispensing information become available at visit completion. Use only observed earlier intake when constructing intake histories. The illustrative generator assumes non-overlapping visits with at least 10 previous records. It does not handle raw station data cleaning, weather matching or farm-specific eligibility rules.
+
+## Scope of reproduction
+
+The self-test verifies inference and metric calculations. The summary script reproduces the aggregate statistics from saved partition results. The trained model and synthetic rows alone cannot reproduce the commercial cohort, all 10 model fits, the 15-method comparison or the independent-farm analyses. The daily metrics refer to sums over retained visits. RMSE and MAE are in grams, and daily_n is the number of pig-days.
